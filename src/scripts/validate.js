@@ -1,4 +1,4 @@
-var settings = {
+export const settings = {
   formSelector: ".modal__form",
   inputSelector: ".modal__input",
   submitButtonSelector: ".modal__submit-button",
@@ -30,29 +30,21 @@ const checkInputValidity = (formEl, inputEl, config) => {
 };
 
 const hasInvalidInput = (inputList) => {
-  return inputList.some((input) => {
-    return !input.validity.valid;
-  });
+  return inputList.some((input) => !input.validity.valid);
 };
 
-var toggleButtonState = (inputList, buttonEl, config) => {
+export const disableButton = (buttonEl, config) => {
+  buttonEl.disabled = true;
+  buttonEl.classList.add(config.inactiveButtonClass);
+};
+
+export const toggleButtonState = (inputList, buttonEl, config) => {
   if (hasInvalidInput(inputList)) {
     disableButton(buttonEl, config);
   } else {
     buttonEl.disabled = false;
     buttonEl.classList.remove(config.inactiveButtonClass);
   }
-};
-
-function disableButton(buttonEl, config) {
-  buttonEl.disabled = true;
-  buttonEl.classList.add(config.inactiveButtonClass);
-}
-
-const resetValidation = (formEl, config, inputList) => {
-  inputList.forEach((input) => {
-    hideInputError(formEl, input, config);
-  });
 };
 
 const setEventListeners = (formEl, config) => {
@@ -62,18 +54,24 @@ const setEventListeners = (formEl, config) => {
   toggleButtonState(inputList, buttonElement, config);
 
   inputList.forEach((inputElement) => {
-    inputElement.addEventListener("input", function () {
+    inputElement.addEventListener("input", () => {
       checkInputValidity(formEl, inputElement, config);
       toggleButtonState(inputList, buttonElement, config);
     });
   });
 };
 
-const enableValidation = (config) => {
+export const enableValidation = (config) => {
   const formList = document.querySelectorAll(config.formSelector);
   formList.forEach((formEl) => {
     setEventListeners(formEl, config);
   });
+};
+
+export const resetValidation = (formEl, config) => {
+  const inputList = Array.from(formEl.querySelectorAll(config.inputSelector));
+  inputList.forEach((inputEl) => hideInputError(formEl, inputEl, config)); // clear errors
+  disableButton(formEl.querySelector(config.submitButtonSelector), config);
 };
 
 enableValidation(settings);
