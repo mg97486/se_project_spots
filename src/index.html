@@ -12,27 +12,47 @@
   <body>
     <div class="page">
       <header class="header">
-        <img src="./images/Logo.svg" alt="Spots logo" class="header__logo" />
+        <img
+          src="<%=require('./images/Logo.svg')%>"
+          alt="Spots logo"
+          class="header__logo"
+        />
       </header>
 
       <main class="content">
         <section class="profile page__section">
           <div class="profile__avatar-container">
             <button class="profile__avatar-btn" type="button">
-              <img class="profile__pencil-icon" alt="Pencil icon" />
+              <img
+                src="<%=require('./images/Pencil__icon.svg')%>"
+                class="profile__pencil-icon"
+                alt="Pencil icon"
+              />
             </button>
-            <img alt="Portrait of Bessie Coleman" class="profile__avatar" />
+            <img
+              src="<%=require('./images/Avatar.svg')%>"
+              alt="Portrait of Bessie Coleman"
+              class="profile__avatar"
+            />
           </div>
           <div class="profile__column">
             <h1 class="profile__name">Bessie Coleman</h1>
             <p class="profile__description">Civil Aviator</p>
             <button type="button" class="profile__edit-btn">
-              <img src="./images/edit__logo.svg" alt="" aria-hidden="true" />
+              <img
+                src="<%=require('./images/edit__logo.svg')%>"
+                alt=""
+                aria-hidden="true"
+              />
               Edit Profile
             </button>
           </div>
           <button type="button" class="profile__post-btn">
-            <img src="./images/new__post-btn.svg" alt="" aria-hidden="true" />
+            <img
+              src="<%=require('./images/new__post-btn.svg')%>"
+              alt=""
+              aria-hidden="true"
+            />
             New Post
           </button>
         </section>
@@ -41,19 +61,11 @@
           <ul class="cards__list">
             <template id="card-template">
               <li class="card">
-                <img class="card__image" alt="" />
-                <button
-                  type="button"
-                  class="card__delete-button"
-                  aria-label="Delete card"
-                ></button>
+                <img class="card__image" />
+                <button type="button" class="card__delete-button"></button>
                 <div class="card__content">
                   <h2 class="card__title"></h2>
-                  <button
-                    type="button"
-                    class="card__like-button"
-                    aria-label="Like card"
-                  ></button>
+                  <button type="button" class="card__like-button"></button>
                 </div>
               </li>
             </template>
@@ -70,7 +82,7 @@
           <button type="button" class="modal__close-button" aria-label="Close">
             <img
               class="modal__close-symbol"
-              src="./images/close__icon.svg"
+              src="<%=require('./images/close__icon.svg')%>"
               alt=""
               aria-hidden="true"
             />
@@ -118,7 +130,7 @@
           <button type="button" class="modal__close-button" aria-label="Close">
             <img
               class="modal__close-icon"
-              src="./images/close__icon.svg"
+              src="<%=require('./images/close__icon.svg')%>"
               alt=""
               aria-hidden="true"
             />
@@ -169,12 +181,12 @@
         >
           <img
             class="modal__close-symbol"
-            src="./images/Close__icon-white.svg"
+            src="<%=require('./images/Close__icon-white.svg')%>"
             alt=""
             aria-hidden="true"
           />
         </button>
-        <img src="#" alt="Previewed post image" class="modal__image" />
+        <img src="" alt="Previewed post image" class="modal__image" />
         <p class="modal__caption"></p>
       </div>
     </div>
@@ -183,7 +195,7 @@
         <button type="button" class="modal__close-button" aria-label="Close">
           <img
             class="modal__close-symbol"
-            src="./images/close__icon.svg"
+            src="<%=require('./images/close__icon.svg')%>"
             alt=""
             aria-hidden="true"
           />
@@ -196,6 +208,7 @@
               name="avatar"
               id="profile-avatar-input"
               class="modal__input"
+              type=""
               placeholder="avatar goes here"
               required
             />
@@ -221,7 +234,7 @@
         >
           <img
             class="modal__close-symbol modal__close-symbol-delete"
-            src="./images/Close__icon-white.svg"
+            src="<%=require('./images/Close__icon-white.svg')%>"
             alt=""
             aria-hidden="true"
           />

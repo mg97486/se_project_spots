@@ -1,12 +1,5 @@
 import "./index.css";
 
-import logoImage from "../images/Logo.svg";
-import avatarImage from "../images/Avatar.svg";
-import editIcon from "../images/edit__logo.svg";
-import newPostIcon from "../images/new__post-btn.svg";
-import closeIcon from "../images/close__icon.svg";
-import pencilIcon from "../images/Pencil__icon.svg";
-
 import {
   enableValidation,
   settings,
@@ -17,15 +10,6 @@ import {
 
 import Api from "../utils/Api.js";
 import { setButtonText } from "../utils/helpers.js";
-
-document.querySelector(".header__logo").src = logoImage;
-document.querySelector(".profile__avatar").src = avatarImage;
-document.querySelector(".profile__edit-btn img").src = editIcon;
-document.querySelector(".profile__post-btn img").src = newPostIcon;
-document.querySelector(".profile__pencil-icon").src = pencilIcon;
-document
-  .querySelectorAll(".modal__close-button img")
-  .forEach((img) => (img.src = closeIcon));
 
 const profileNameEl = document.querySelector(".profile__name");
 const profileDescriptionEl = document.querySelector(".profile__description");
@@ -112,11 +96,15 @@ function getCardElement(data) {
   const cardLikeButtonEl = cardElement.querySelector(".card__like-button");
   const cardDeleteButtonEl = cardElement.querySelector(".card__delete-button");
 
+  cardElement.dataset.id = data._id;
+
   cardImageEl.src = data.link;
   cardImageEl.alt = data.name;
   cardTitleEl.textContent = data.name;
 
-  cardLikeButtonEl.addEventListener("click", (evt) => handleLike(evt, data.id));
+  cardLikeButtonEl.addEventListener("click", (evt) =>
+    handleLike(evt, data._id)
+  );
 
   cardImageEl.addEventListener("click", () => {
     previewImageEl.src = data.link;
@@ -127,8 +115,8 @@ function getCardElement(data) {
 
   cardDeleteButtonEl.addEventListener("click", () => {
     selectedCard = cardElement;
-    selectedCardId = data.id;
-    console.log("Selected card ID for deletion:", selectedCardId);
+    selectedCardId = data._id;
+
     openModal(deleteModal);
   });
 
@@ -157,28 +145,28 @@ function handleEditProfileSubmit(evt) {
 
 function handleAddCardSubmit(evt) {
   evt.preventDefault();
+  const submitBtn = evt.submitter;
+  setButtonText(submitBtn, true, "Saving...", "Save");
 
-  const newCardData = {
-    name: newPostCaptionInput.value,
-    link: newPostImageLinkInput.value,
-  };
+  const name = newPostCaptionInput.value;
+  const link = newPostImageLinkInput.value;
 
-  const cardElement = getCardElement(newCardData);
-  cardsList.prepend(cardElement);
-
-  evt.target.reset();
-  disableButton(newPostSubmitBtn, settings);
-  closeModal(newPostModal);
+  api
+    .addCard({ name, link })
+    .then((cardFromServer) => {
+      const cardElement = getCardElement(cardFromServer);
+      cardsList.prepend(cardElement);
+      evt.target.reset();
+      disableButton(newPostSubmitBtn, settings);
+      closeModal(newPostModal);
+    })
+    .catch(console.error)
+    .finally(() => setButtonText(submitBtn, false, "Saving...", "Save"));
 }
 
 function handleDeleteSubmit(evt) {
   evt.preventDefault();
   const submitBtn = evt.submitter;
-
-  if (!selectedCardId) {
-    console.error("No card ID selected for deletion!");
-    return;
-  }
 
   setButtonText(submitBtn, true, "Deleting...", "Delete");
 
@@ -195,7 +183,7 @@ function handleDeleteSubmit(evt) {
 }
 
 function handleLike(evt, id) {
-  const button = evt.currentTarget;
+  const button = evt.target;
   api
     .changeLikeStatus(id, button.classList.contains("card__like-button_active"))
     .then(() => button.classList.toggle("card__like-button_active"))
@@ -211,7 +199,6 @@ function handleAvatarSubmit(evt) {
   api
     .editAvatarInfo(avatarInput.value)
     .then((data) => {
-      document.querySelector(".profile__avatar").src = data.avatar;
       evt.target.reset();
       closeModal(avatarModal);
     })
@@ -232,7 +219,7 @@ api
   .then(([userData, cards]) => {
     profileNameEl.textContent = userData.name;
     profileDescriptionEl.textContent = userData.about;
-
+    document.querySelector(".profile__avatar").src = userData.avatar;
     cards.forEach((card) => {
       cardsList.append(getCardElement(card));
     });
@@ -256,6 +243,16 @@ editProfileForm.addEventListener("submit", handleEditProfileSubmit);
 editProfileCloseButton.addEventListener("click", () =>
   closeModal(editProfileModal)
 );
+editProfileBtn.addEventListener("click", () => openModal(editProfileModal));
 
+previewModalCloseButton.addEventListener("click", () =>
+  closeModal(previewModal)
+);
+
+deleteForm.addEventListener("submit", handleDeleteSubmit);
+deleteCloseBtn.addEventListener("click", () => closeModal(deleteModal));
+deleteCancelBtn.addEventListener("click", () => closeModal(deleteModal));
+
+newPostCloseButton.addEventListener("click", () => closeModal(newPostModal));
 newPostBtn.addEventListener("click", () => openModal(newPostModal));
 newPostFormElement.addEventListener("submit", handleAddCardSubmit);

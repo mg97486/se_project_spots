@@ -11,11 +11,15 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "main.js",
     publicPath: "",
+    clean: true, // replaces CleanWebpackPlugin in Webpack 5, but we can keep both
   },
 
   mode: "development",
   devtool: "inline-source-map",
-  stats: "errors-only",
+  stats: {
+    children: true, // ✅ shows full error messages if HTML child compilation fails
+  },
+
   devServer: {
     static: path.resolve(__dirname, "./dist"),
     compress: true,
@@ -24,13 +28,15 @@ module.exports = {
     liveReload: true,
     hot: false,
   },
+
   target: ["web", "es5"],
+
   module: {
     rules: [
       {
         test: /\.js$/,
         loader: "babel-loader",
-        exclude: "/node_modules/",
+        exclude: /node_modules/,
       },
       {
         test: /\.css$/,
@@ -38,22 +44,23 @@ module.exports = {
           MiniCssExtractPlugin.loader,
           {
             loader: "css-loader",
-            options: {
-              importLoaders: 1,
-            },
+            options: { importLoaders: 1 },
           },
           "postcss-loader",
         ],
       },
+
       {
-        test: /\.(png|svg|jpg|jpeg|webp|gif|woff(2)?|eot|ttf|otf)$/,
+        test: /\.(png|svg|jpg|jpeg|webp|gif|ico|woff2?|eot|ttf|otf)$/i,
         type: "asset/resource",
       },
     ],
   },
+
   plugins: [
     new HtmlWebpackPlugin({
-      template: "./src/index.html",
+      template: "./src/index.html", // ✅ enables <%= require() %> syntax
+      favicon: "./src/images/favicon.ico",
     }),
     new CleanWebpackPlugin(),
     new MiniCssExtractPlugin(),
