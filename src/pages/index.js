@@ -253,6 +253,10 @@ deleteForm.addEventListener("submit", handleDeleteSubmit);
 deleteCloseBtn.addEventListener("click", () => closeModal(deleteModal));
 deleteCancelBtn.addEventListener("click", () => closeModal(deleteModal));
 
+avatarSubmitBtn.addEventListener("submit", handleAvatarSubmit);
+avatarModalBtn.addEventListener("click", () => openModal(avatarModal));
+avatarCloseBtn.addEventListener("click", () => closeModal(avatarModal));
+
 newPostCloseButton.addEventListener("click", () => closeModal(newPostModal));
 newPostBtn.addEventListener("click", () => openModal(newPostModal));
 newPostFormElement.addEventListener("submit", handleAddCardSubmit);
