@@ -200,6 +200,7 @@ function handleAvatarSubmit(evt) {
     .editAvatarInfo(avatarInput.value)
     .then((data) => {
       evt.target.reset();
+      document.querySelector(".profile__avatar").src = data.avatar;
       closeModal(avatarModal);
     })
     .catch(console.error)
@@ -253,7 +254,7 @@ deleteForm.addEventListener("submit", handleDeleteSubmit);
 deleteCloseBtn.addEventListener("click", () => closeModal(deleteModal));
 deleteCancelBtn.addEventListener("click", () => closeModal(deleteModal));
 
-avatarSubmitBtn.addEventListener("submit", handleAvatarSubmit);
+avatarForm.addEventListener("submit", handleAvatarSubmit);
 avatarModalBtn.addEventListener("click", () => openModal(avatarModal));
 avatarCloseBtn.addEventListener("click", () => closeModal(avatarModal));
 
