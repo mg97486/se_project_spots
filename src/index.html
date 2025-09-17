@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spots</title>
+    <meta name="author" content="Matthew Geary" />
+    <meta name="description" content="Landing page" />
+    <meta name="keywords" content="spots, landing page" />
+    <link rel="icon" href="favicon.ico" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <img
+          src="<%=require('./images/Logo.svg')%>"
+          alt="Spots logo"
+          class="header__logo"
+        />
+      </header>
+
+      <main class="content">
+        <section class="profile page__section">
+          <div class="profile__avatar-container">
+            <button class="profile__avatar-btn" type="button">
+              <img
+                src="<%=require('./images/Pencil__icon.svg')%>"
+                class="profile__pencil-icon"
+                alt="Pencil icon"
+              />
+            </button>
+            <img
+              src="<%=require('./images/Avatar.svg')%>"
+              alt="Portrait of Bessie Coleman"
+              class="profile__avatar"
+            />
+          </div>
+          <div class="profile__column">
+            <h1 class="profile__name">Bessie Coleman</h1>
+            <p class="profile__description">Civil Aviator</p>
+            <button type="button" class="profile__edit-btn">
+              <img
+                src="<%=require('./images/edit__logo.svg')%>"
+                alt=""
+                aria-hidden="true"
+              />
+              Edit Profile
+            </button>
+          </div>
+          <button type="button" class="profile__post-btn">
+            <img
+              src="<%=require('./images/new__post-btn.svg')%>"
+              alt=""
+              aria-hidden="true"
+            />
+            New Post
+          </button>
+        </section>
+
+        <section class="cards page__section">
+          <ul class="cards__list">
+            <template id="card-template">
+              <li class="card">
+                <img class="card__image" />
+                <button type="button" class="card__delete-button"></button>
+                <div class="card__content">
+                  <h2 class="card__title"></h2>
+                  <button type="button" class="card__like-button"></button>
+                </div>
+              </li>
+            </template>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__title">2025 © Spots</p>
+      </footer>
+
+      <div class="modal" id="edit-profile-modal" aria-hidden="true">
+        <div class="modal__container">
+          <button type="button" class="modal__close-button" aria-label="Close">
+            <img
+              class="modal__close-symbol"
+              src="<%=require('./images/close__icon.svg')%>"
+              alt=""
+              aria-hidden="true"
+            />
+          </button>
+          <h2 class="modal__title">Edit Profile</h2>
+          <form class="modal__form" novalidate>
+            <label class="modal__label" for="name-input">
+              Name
+              <input
+                maxlength="40"
+                minlength="2"
+                id="name-input"
+                type="text"
+                class="modal__input"
+                placeholder="Type your name"
+                required
+              />
+              <span id="name-input-error" class="modal__error"></span>
+            </label>
+            <label class="modal__label" for="description-input">
+              Description
+              <input
+                minlength="2"
+                maxlength="200"
+                id="description-input"
+                type="text"
+                class="modal__input"
+                placeholder="Describe yourself"
+                required
+              />
+              <span id="description-input-error" class="modal__error"></span>
+            </label>
+            <button
+              type="submit"
+              class="modal__submit-button modal__submit-button_disabled"
+            >
+              Save
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal" id="new-post-modal" aria-hidden="true">
+        <div class="modal__container">
+          <button type="button" class="modal__close-button" aria-label="Close">
+            <img
+              class="modal__close-icon"
+              src="<%=require('./images/close__icon.svg')%>"
+              alt=""
+              aria-hidden="true"
+            />
+          </button>
+          <h2 class="modal__title">New Post</h2>
+          <form class="modal__form" novalidate>
+            <label class="modal__label" for="card-image-input">
+              Image link
+              <input
+                id="card-image-input"
+                type="url"
+                class="modal__input"
+                placeholder="Place a link to the picture"
+                required
+              />
+              <span id="card-image-input-error" class="modal__error"></span>
+            </label>
+            <label class="modal__label" for="caption-input">
+              Caption
+              <input
+                minlength="2"
+                maxlength="30"
+                id="caption-input"
+                type="text"
+                class="modal__input"
+                placeholder="Type your caption"
+                required
+              />
+              <span id="caption-input-error" class="modal__error"></span>
+            </label>
+            <button
+              type="submit"
+              class="modal__submit-button modal__submit-button_disabled"
+            >
+              Save
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal modal_type_preview" id="preview-modal" aria-hidden="true">
+      <div class="modal__image-container">
+        <button
+          type="button"
+          class="modal__close-button modal__close_type_preview"
+          aria-label="Close"
+        >
+          <img
+            class="modal__close-symbol"
+            src="<%=require('./images/Close__icon-white.svg')%>"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+        <img src="" alt="Previewed post image" class="modal__image" />
+        <p class="modal__caption"></p>
+      </div>
+    </div>
+    <div class="modal" id="avatar-modal" aria-hidden="true">
+      <div class="modal__container">
+        <button type="button" class="modal__close-button" aria-label="Close">
+          <img
+            class="modal__close-symbol"
+            src="<%=require('./images/close__icon.svg')%>"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+        <h2 class="modal__title">Edit avatar</h2>
+        <form class="modal__form" id="edit-avatar-form" novalidate>
+          <label class="modal__label" for="profile-avatar-input">
+            Avatar
+            <input
+              name="avatar"
+              id="profile-avatar-input"
+              class="modal__input"
+              type="url"
+              placeholder="avatar goes here"
+              required
+            />
+            <span id="profile-avatar-input-error" class="modal__error"></span>
+          </label>
+
+          <button
+            type="submit"
+            class="modal__submit-button modal__submit-button_disabled"
+          >
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal modal_type_delete" id="delete-modal" aria-hidden="true">
+      <div class="modal__container modal__container-delete">
+        <button
+          type="button"
+          class="modal__close-button modal__close-button-delete"
+          aria-label="Close"
+        >
+          <img
+            class="modal__close-symbol modal__close-symbol-delete"
+            src="<%=require('./images/Close__icon-white.svg')%>"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+        <h2 class="modal__title-delete">
+          Are you sure you want to delete this image?
+        </h2>
+        <form
+          class="modal__form modal__form-delete"
+          id="delete-form"
+          novalidate
+        >
+          <button
+            type="submit"
+            class="modal__submit-button modal__submit-button-delete"
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            class="modal__submit-button modal__submit-button_disabled modal__cancel-button"
+          >
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
